@@ -91,7 +91,7 @@ For your own project, start by setting up a project folder, putting MP3s in an `
 | *(Optional)* An NVIDIA GPU | Makes transcription roughly 10× faster | Needs the CUDA 12.8 toolkit. Macs have no NVIDIA GPU, so they run on the CPU |
 | *(Optional)* A free Hugging Face account | Needed only if you want speaker labels ("Speaker 1", "Speaker 2") | See Step 8 |
 
-> **New to the terminal?** The *terminal* (macOS/Linux) or *PowerShell* (Windows) is a window where you type commands. In this guide, every gray code box is something you copy, paste, and run by pressing **Enter**.
+
 
 #### Step 1: Organize your files
 
@@ -111,11 +111,9 @@ transcribe/
 └── transcripts/        <- WhisperX will write its output here
 ```
 
-> **Ask an AI assistant:**
->
-> *"I have 10 MP3 files with names like 'Interview with J. Smith (Part 1).mp3'. Write me a [macOS Terminal / Windows PowerShell] command that renames them all to lowercase, replaces spaces with underscores, and removes parentheses and periods (except the one before .mp3)."*
-
 #### Step 2: Open the terminal
+
+**New to the terminal?** The *terminal* (macOS/Linux) or *PowerShell* (Windows) is a window where you type commands. In this guide, every gray code box is something you copy, paste, and run by pressing **Enter**.
 
 - **macOS:** Press `Cmd + Space`, type **Terminal**, press Enter.
 - **Windows:** Press the Windows key, type **PowerShell**, press Enter.
@@ -142,7 +140,7 @@ ffmpeg -version
 
 If each command prints a version number, skip to Step 4. If you see "command not found" or "not recognized," install what's missing:
 
-##### macOS (using Homebrew)
+##### MAC (using Homebrew)
 
 ```bash
 # Install Homebrew first if you don't have it (see https://brew.sh), then:
@@ -158,16 +156,7 @@ winget install Gyan.FFmpeg
 
 **Close PowerShell and open it again** so it picks up the new programs.
 
-##### Linux (Ubuntu/Debian)
 
-```bash
-sudo apt update
-sudo apt install python3 python3-venv python3-pip ffmpeg
-```
-
-> **Ask an AI assistant:**
->
-> *"I'm on [Windows 11 / macOS Sonoma / Ubuntu 24.04]. I typed `ffmpeg -version` and got this error: [paste the error]. How do I install ffmpeg and make sure my terminal can find it?"*
 
 #### Step 4: Create a virtual environment
 
@@ -217,7 +206,7 @@ If you see a long list of options, WhisperX is installed.
 
 Don't start with all 10 files. Run a single file first to make sure everything works and to see how long it takes.
 
-##### If you have no NVIDIA GPU (all Macs, most laptops)
+##### If do not have a NVIDIA GPU (all Macs, most laptops)
 
 ```bash
 whisperx audio/interview_01.mp3 --model small --language en --device cpu --compute_type int8 --output_dir transcripts
@@ -254,7 +243,7 @@ Read through the `.txt`. If the accuracy isn't good enough, try `--model medium`
 
 Once the test works, run the whole folder. Replace the options with whatever worked for you in Step 6.
 
-##### macOS / Linux
+##### mac
 
 WhisperX accepts multiple files at once, so a wildcard works:
 
@@ -278,9 +267,6 @@ Get-ChildItem audio\*.mp3 | ForEach-Object {
 - Leave the terminal window open. Closing it stops the job.
 - If the job stops partway through, delete the half-finished output files for the last file, then rerun only the files that are missing.
 
-> **Ask an AI assistant:**
->
-> *"I'm using WhisperX to transcribe 10 MP3s in a folder called `audio`. Write me a [bash / PowerShell] script that skips any file that already has a matching .txt in `transcripts`, so I can resume a batch that stopped partway through."*
 
 #### Step 8 (optional): Label who is speaking (diarization)
 
