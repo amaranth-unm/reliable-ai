@@ -1,0 +1,61 @@
+{%- comment -%}
+  Define — a word or phrase in running text that shows its definition in a
+  small pop-up when the reader hovers over it, tabs to it, or taps it.
+
+  Usage (inline, in the middle of a sentence):
+
+    Models can {% include typography/define.html id="hallucination" term="hallucinate" %} sources.
+
+    The {% include typography/define.html term="context window" definition="The amount of text a model can take into account at once." %} sets the limit.
+
+  Parameters:
+    - id:         an entry in _data/glossary.yml (optional). Use this for a
+                  term that appears on more than one page, so the definition
+                  is written once and can't drift between sessions.
+    - term:       the words shown in the sentence. Defaults to the glossary
+                  entry's `term`. Pass it to match the grammar of the
+                  sentence ("hallucinated", "hallucinations") while keeping
+                  the glossary headword.
+    - definition: the definition. Overrides the glossary entry, and is the
+                  escape hatch for a one-off term that needs no glossary entry.
+                  Inline markdown (*italic*, **bold**, `code`) works. Keep it
+                  to a sentence or two and leave links out: a pop-up is for a
+                  gloss, not a detour.
+    - headword:   the bold word at the top of the pop-up. Defaults to the
+                  glossary entry's `term`, then to `term`.
+
+  Accessibility: the term is a <button>, so it takes keyboard focus and a tap,
+  and the pop-up is tied to it with aria-describedby, so a screen reader
+  announces the definition with the term. Hover and focus work with CSS
+  alone (assets/css/define.css); assets/js/define.js adds tap-to-open on
+  touch screens, Escape to close, and flipping the pop-up to stay inside the
+  window.
+
+  Whitespace: every tag here trims itself, and the file must not end in a
+  blank line, so the include sits inside a sentence without adding spaces
+  before the punctuation that follows it. Don't use it inside a heading or a
+  link: a button can't go in either.
+
+  If an id doesn't match anything in _data/glossary.yml and no definition is
+  passed, the page shows a visible warning rather than failing silently.
+{%- endcomment -%}
+
+{%- assign define_entry = nil -%}
+{%- if include.id -%}
+  {%- assign define_entry = site.data.glossary | where: "id", include.id | first -%}
+{%- endif -%}
+
+{%- assign define_term = include.term | default: define_entry.term -%}
+{%- assign define_def = include.definition | default: define_entry.definition -%}
+{%- assign define_head = include.headword | default: define_entry.term | default: define_term -%}
+
+{%- comment -%} A page-wide counter keeps ids unique when a term is defined twice on one page. {%- endcomment -%}
+{%- assign define_count = define_count | plus: 1 -%}
+{%- capture define_id -%}define-{{ include.id | default: define_term | slugify }}-{{ define_count }}{%- endcapture -%}
+
+{%- if define_term and define_def -%}
+{%- capture define_body -%}{{ define_def | strip | markdownify | remove: "<p>" | remove: "</p>" | strip_newlines | strip }}{%- endcapture -%}
+{::nomarkdown}<span class="define"><button type="button" class="define-term" aria-describedby="{{ define_id }}">{{ define_term | strip | escape }}</button><span class="define-pop" role="tooltip" id="{{ define_id }}"><span class="define-head" aria-hidden="true">{{ define_head | strip | escape }}</span>{{ define_body }}</span></span>{:/nomarkdown}
+{%- else -%}
+{::nomarkdown}<span class="xanthan-warning">define include: no definition for &ldquo;{{ include.id | default: include.term }}&rdquo; (pass definition=, or add the id to _data/glossary.yml)</span>{:/nomarkdown}
+{%- endif -%}

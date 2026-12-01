@@ -37,7 +37,7 @@ Work down this page during the session or return to it later: the prompts, examp
 {: .lead}
 
 <div class="rule" markdown="1">
-**Use local LLM for audio transcription, organizing your own notes, and overall data sovereignty. Local LLM will likely be capable of much more in the years ahead. For now, use a frontier cloud model when you need the best possible reasoning or writing, when you are working in a less common language, when the material is not confidential, when you need up-to-date knowledge, or when you are producing something high-stakes and will check every claim anyway. Many humanities users will likely settle on a hybrid: local models for confidential or bulk processing, a cloud model for the hardest thinking.**
+**Local LLMs are not as powerful as most cloud models but they give you data sovereignty.**
 </div>
 
 ## Introduction
@@ -47,16 +47,19 @@ Work down this page during the session or return to it later: the prompts, examp
 
 A local LLM is a generative AI model that runs entirely on your own computer, with no account, no subscription, and no data leaving your machine. When you type a question into [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), or [Gemini](https://gemini.google.com), your text travels to a company's data center, a very large model answers, and the reply travels back. With a local LLM, a smaller (but still capable) model lives on your laptop's hard drive and does the same work using your laptop's own processor and memory. You can unplug the Wi-Fi and it keeps working.
 
-This is possible because, since 2023, companies and research groups have released [open-weight models](https://opensource.org/ai/open-weights) — Meta's [Llama](https://www.llama.com), Google's [Gemma](https://ai.google.dev/gemma), Alibaba's [Qwen](https://qwenlm.github.io), [Mistral](https://mistral.ai), Microsoft's [Phi](https://azure.microsoft.com/en-us/products/phi), [DeepSeek](https://www.deepseek.com), and OpenAI's [gpt-oss](https://openai.com/open-models/) — that anyone can download for free from hubs like [Hugging Face](https://huggingface.co). At the same time, a generation of friendly desktop apps, such as [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com), has made running those models as easy as installing a word processor. You no longer need to open a terminal or write a line of code. Open-weight models are a step toward reproducibility, but without [open-source AI](https://opensource.org/ai/open-source-ai-definition) reproducibility is limited.
+This is possible because, since 2023, companies and research groups have released [open-weight models](https://opensource.org/ai/open-weights) — Meta's [Llama](https://www.llama.com), Google's [Gemma](https://ai.google.dev/gemma), Alibaba's [Qwen](https://qwenlm.github.io), [Mistral](https://mistral.ai), Microsoft's [Phi](https://azure.microsoft.com/en-us/products/phi), [DeepSeek](https://www.deepseek.com), and OpenAI's [gpt-oss](https://openai.com/open-models/) — that anyone can download for free from hubs like [Hugging Face](https://huggingface.co). 
+
+At the same time, a generation of friendly desktop apps, such as [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com), has made running those models as easy as installing a word processor. You no longer need to open a terminal or write a line of code. Open-weight models are a step toward reproducibility, but without [open-source AI](https://opensource.org/ai/open-source-ai-definition) reproducibility is limited.
 
 Other locally-run generative AI applications, such as [WhisperX](https://whisperx.app/), are technically not LLMs. However, this session will begin with a use case of WhisperX because it is a transformer with an encoder and a decoder. The decoder is basically a small language model that predicts the next word, guided by the audio rather than by a prompt. That's why Whisper can "hallucinate" fluent text over silence or noise, the same way an LLM fills gaps with plausible guesses. So it's fair to call it a close cousin of an LLM, specialized for one task.
 
 ### About the Use Cases
 
 This workshop will highlight three use cases for Local LLMs
-- **WhisperX for audio transcription.** Use WhisperX for transcribing confidential or IRB-protected audio.
-- **Zotero Chat for working with your own reading notes.** Focus a local LLM model on the PDFs and annotations from your Zotero library.
 - **LM Studio as a chatbot.** Avoid data center costs by using a local LLM for basic chatbot functions.
+- **Zotero Chat for working with your own reading notes.** Focus a local LLM model on the PDFs and annotations from your Zotero library.
+- **WhisperX for audio transcription.** Use WhisperX for transcribing confidential or IRB-protected audio.
+
 
 
 ### Hardware Recommendations
@@ -65,8 +68,63 @@ Some small local LLMs can run on any computer and even on phones. However, a mod
 
 Every model has a "context window": the maximum amount of text it can hold in mind at once (prompt plus document plus answer). Modern open models support 32,000–256,000 tokens on paper, but apps often default to a small window such as 4,000 tokens to save memory, and larger windows need more RAM and run more slowly.
 
+## 1. LM Studio as Chatbot
+{: .step #step-3}
 
-## 1. WhisperX for Audio Transciption
+<div class="rule" markdown="1">
+**LM Studio is an app that manages models that you download.**
+</div>
+
+[LM Studio](https://lmstudio.ai/) offers the most beginner-friendly place to start with local LLMs. The LM Studio app is not open source, but the models it runs are open. The landing page for LM Studio pushes their agentic product, named Bionic, but you can skip that and download LM Studio without Bionic by scrolling further on the [download page](https://lmstudio.ai/download). 
+
+Most instructions for local LLM involve terminal commands, Python environments and file formats you've never heard of. LM Studio skips all of that. It's a desktop app for downloading and running large language models on your own computer, and it works with models like gpt-oss, Llama, Qwen, Mistral, and DeepSeek R1 without sending data to a cloud service. You don't have to go looking for model files, because you can find and download models inside the app, using Hugging Face as the source. 
+
+Once a model is loaded, you talk to it in a familiar chat window. You can also attach files to your messages and ask questions about them, which matters when the files are unpublished drafts, interview transcripts or anything else you'd rather not upload to a company's server. 
+
+{% include images/figure.html
+  image-width="100%"
+  caption="A screenshot of LM Studio transcribing a photo of handwritten notes."
+  alt-text="A screenshot of LM Studio transcribing a photo of handwritten notes from sometimes challenging handwriting."
+  image-path="/sessions/local-llms/images/lm-studio-transcribe-seminar-notes.png"
+%}
+
+After you've downloaded a model, LM Studio can work without an internet connection, so nothing you type has anywhere to go. LM Studio was always free for personal use, and starting in July 2025 it became free to use both at home and at work, so you can try it on work projects without a licensing conversation. It runs on most machines you're likely to own: Apple Silicon Macs, x64 or ARM64 Windows PCs, and x64 Linux PCs. 
+
+In the **System Prompt**, write standing instructions the model reads before every conversation. For example: "You are an assistant to an academic historian. Preserve original spellings. Never invent citations. If unsure, say so." 
+
+In the settings, adjust **Temperature**: The temperature is a dial from 0 to about 1.5 controlling randomness. Low (0–0.3) gives consistent, literal output — right for translation, extraction, and summarizing. Higher (0.7–1.0) gives variety and invention — right for brainstorming. For scholarly work, keep it low.
+
+When you're ready to go beyond chatting, LM Studio can serve your models through OpenAI-compatible endpoints, so your own scripts and other tools can use the same local models. You can also install MCP (Model Context Protocol) servers and use their tools with your local models. 
+
+
+<div class="keypoint" markdown="1">
+LM Studio provides an easy-to-use way to experiment with generative AI chatbots without any data center interactions.
+</div>
+
+## 2. Zotero Chat
+{: .step #step-2}
+
+The [Zotero Chat](https://github.com/tdbowman/zotero-chat) app works through retrieval-augmented generation (RAG), which means that it constrains the LLM to answer from a specific data set. In this case, the data set is the PDFs and annotations in your Zotero library. The installation instructions include the downloading of the local LLM and supporting applications.
+
+Zotero Chat lets you ask your Zotero library a question in plain language, and the answer comes only from your own sources. It searches the full text of your PDFs and saved web pages, plus your notes, highlights and comments. You can search all of My Library, one group library, or a single collection. The answer cites every claim by author, year and page, and each citation has a link that opens the PDF at that page or shows the item in Zotero, so you can check the original yourself. The app is told to use only the passages it finds, and to point out where your sources disagree. If your library doesn't cover the question, it says so instead of filling the gap with an invented source. Everything runs on your own computer. The language model runs through Ollama and the search indexes are stored on your disk, so your library, your private notes and your copyrighted PDFs never go to a cloud service. You can follow up with "What method did they use?" or "Which of these are critical of it?" and it keeps track of what you were asking about. When you add new items, only those get re-indexed. In short, it turns your library from a filing cabinet into something you can ask questions of.
+
+
+However, there are some limits. Zotero Chat can't answer questions that need the whole library at once, like "list every paper by Smith." Scanned PDFs without a text layer only contribute their catalog details. Answers are only as careful as the local model. Even with a M4 chip on a Mac, the big first build takes a while: about 50 minutes for roughly 1,600 PDFs. For a Windows laptop with 8GB of RAM, a library of about 20 PDFs took about an hour to build.
+
+{% include images/figure.html
+  image-width="100%"
+  caption="A screenshot of Zotero Chat running, showing the limitations of local LLM thinking."
+  alt-text="A browser window with a prompt and reply from Zotero Chat that requires a rephrase of the prompt."
+  image-path="/sessions/local-llms/images/zotero-chat-1.png"
+%}
+
+To install Zotero Chat, follow the instructions on its [README document](https://github.com/tdbowman/zotero-chat/blob/main/README.md).
+
+<div class="keypoint" markdown="1">
+Zotero Chat helps you remember connections, and make new ones, among the sources and notes in your Zotero library.
+</div>
+
+## 3. WhisperX for Audio Transciption
 {: .step #step-1}
 
 To demonstrate the use of WhisperX, the workshop referred to the audio files in the [Lao Special Guerrilla Unit and Royal Lao Army Veteran Interviews Collection](https://www.loc.gov/collections/lao-special-guerrilla-unit-and-royal-lao-army-veteran-interviews) at the Library of Congress.
@@ -378,57 +436,6 @@ The official project page is [WhisperX on GitHub](https://github.com/m-bain/whis
 WhisperX offers you the chance to transcribe audio without any upload to the cloud.
 </div>
 
-## 2. Zotero Chat
-{: .step #step-2}
-
-The [Zotero Chat](https://github.com/tdbowman/zotero-chat) app works through retrieval-augmented generation (RAG), which means that it constrains the LLM to answer from a specific data set. In this case, the data set is the PDFs and annotations in your Zotero library. The installation instructions include the downloading of the local LLM and supporting applications.
-
-Zotero Chat lets you ask your Zotero library a question in plain language, and the answer comes only from your own sources. It searches the full text of your PDFs and saved web pages, plus your notes, highlights and comments. You can search all of My Library, one group library, or a single collection. The answer cites every claim by author, year and page, and each citation has a link that opens the PDF at that page or shows the item in Zotero, so you can check the original yourself. The app is told to use only the passages it finds, and to point out where your sources disagree. If your library doesn't cover the question, it says so instead of filling the gap with an invented source. Everything runs on your own computer. The language model runs through Ollama and the search indexes are stored on your disk, so your library, your private notes and your copyrighted PDFs never go to a cloud service. You can follow up with "What method did they use?" or "Which of these are critical of it?" and it keeps track of what you were asking about. When you add new items, only those get re-indexed. In short, it turns your library from a filing cabinet into something you can ask questions of.
-
-
-However, there are some limits. Zotero Chat can't answer questions that need the whole library at once, like "list every paper by Smith." Scanned PDFs without a text layer only contribute their catalog details. Answers are only as careful as the local model. Even with a M4 chip on a Mac, the big first build takes a while: about 50 minutes for roughly 1,600 PDFs. For a Windows laptop with 8GB of RAM, a library of about 20 PDFs took about an hour to build.
-
-{% include images/figure.html
-  image-width="100%"
-  caption="A screenshot of Zotero Chat running, showing the limitations of local LLM thinking."
-  alt-text="A browser window with a prompt and reply from Zotero Chat that requires a rephrase of the prompt."
-  image-path="/sessions/local-llms/images/zotero-chat-1.png"
-%}
-
-To install Zotero Chat, follow the instructions on its [README document](https://github.com/tdbowman/zotero-chat/blob/main/README.md).
-
-<div class="keypoint" markdown="1">
-Zotero Chat helps you remember connections, and make new ones, among the sources and notes in your Zotero library.
-</div>
-
-## 3. LM Studio as Chatbot
-{: .step #step-3}
-
-[LM Studio](https://lmstudio.ai/) offers the most beginner-friendly place to start with local LLMs. The LM Studio app is not open source, but the models it runs are open. The landing page for LM Studio pushes their agentic product, named Bionic, but you can skip that and download LM Studio without Bionic by scrolling further on the [download page](https://lmstudio.ai/download). 
-
-Most instructions for local LLM involve terminal commands, Python environments and file formats you've never heard of. LM Studio skips all of that. It's a desktop app for downloading and running large language models on your own computer, and it works with models like gpt-oss, Llama, Qwen, Mistral, and DeepSeek R1 without sending data to a cloud service. You don't have to go looking for model files, because you can find and download models inside the app, using Hugging Face as the source. 
-
-Once a model is loaded, you talk to it in a familiar chat window. You can also attach files to your messages and ask questions about them, which matters when the files are unpublished drafts, interview transcripts or anything else you'd rather not upload to a company's server. 
-
-{% include images/figure.html
-  image-width="100%"
-  caption="A screenshot of LM Studio transcribing a photo of handwritten notes."
-  alt-text="A screenshot of LM Studio transcribing a photo of handwritten notes from sometimes challenging handwriting."
-  image-path="/sessions/local-llms/images/lm-studio-transcribe-seminar-notes.png"
-%}
-
-After you've downloaded a model, LM Studio can work without an internet connection, so nothing you type has anywhere to go. LM Studio was always free for personal use, and starting in July 2025 it became free to use both at home and at work, so you can try it on work projects without a licensing conversation. It runs on most machines you're likely to own: Apple Silicon Macs, x64 or ARM64 Windows PCs, and x64 Linux PCs. 
-
-In the **System Prompt**, write standing instructions the model reads before every conversation. For example: "You are an assistant to an academic historian. Preserve original spellings. Never invent citations. If unsure, say so." 
-
-In the settings, adjust **Temperature**: The temperature is a dial from 0 to about 1.5 controlling randomness. Low (0–0.3) gives consistent, literal output — right for translation, extraction, and summarizing. Higher (0.7–1.0) gives variety and invention — right for brainstorming. For scholarly work, keep it low.
-
-When you're ready to go beyond chatting, LM Studio can serve your models through OpenAI-compatible endpoints, so your own scripts and other tools can use the same local models. You can also install MCP (Model Context Protocol) servers and use their tools with your local models. 
-
-
-<div class="keypoint" markdown="1">
-LM Studio provides an easy-to-use way to experiment with generative AI chatbots without any data center interactions.
-</div>
 
 
 ## What to take with you
