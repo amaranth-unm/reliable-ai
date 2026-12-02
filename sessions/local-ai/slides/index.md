@@ -1,8 +1,9 @@
 ---
 layout: reveal-workshop
-title: Local LLMs
-summary: "Slides for the Local LLMs brown bag session."
-tutorial: /sessions/local-llms/
+title: Local AI
+summary: "Slides for the Local AI brown bag session."
+tutorial: /sessions/local-ai/
+redirect_from: /sessions/local-llms/slides/
 ---
 
 {::options parse_block_html="true" auto_ids="false" /}
@@ -13,14 +14,14 @@ tutorial: /sessions/local-llms/
 
 
 <!-- 01 -->
-<section id="title" class="workshop-title" data-timing="60" aria-label="Local LLMs">
+<section id="title" class="workshop-title" data-timing="60" aria-label="Local AI">
 
 <header>
 
 Amaranth Brown Bag Series
 {: .deck-topic}
 
-# Local LLMs
+# Local AI
 
 Jonathan Seyfried
 {: .deck-thesis}

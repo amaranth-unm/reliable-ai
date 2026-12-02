@@ -28,6 +28,7 @@ header-title: Local AI
 header-caption: "Albrecht Dürer, <i>Saint Jerome in His Study</i>, engraving, 1514. Cleveland Museum of Art, CC0, via Wikimedia Commons."
 tags: [local models, privacy]
 workshop_mode: true
+redirect_from: /sessions/local-llms/
 ---
 
 
@@ -37,7 +38,7 @@ Work down this page during the session or return to it later.
 {: .lead}
 
 <div class="rule" markdown="1">
-**Local LLMs are not as powerful as most cloud models but they give you data sovereignty.**
+**Local AI is not as powerful as most cloud models but it gives you data sovereignty.**
 </div>
 
 ## Introduction
@@ -45,26 +46,26 @@ Work down this page during the session or return to it later.
 
 ### Defining Local AI
 
-A local AI is a generative AI model that runs entirely on your own computer, with no account, no subscription, and no data leaving your machine. When you type a question into [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), or [Gemini](https://gemini.google.com), your text travels to a company's data center, a very large model answers, and the reply travels back. With a local LLM, a smaller (but still capable) model lives on your laptop's hard drive and does the same work using your laptop's own processor and memory. You can unplug the Wi-Fi and it keeps working.
+A local AI is a generative AI model that runs entirely on your own computer, with no account, no subscription, and no data leaving your machine. When you type a question into [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), or [Gemini](https://gemini.google.com), your text travels to a company's data center, a very large model answers, and the reply travels back. With local AI, a smaller (but still capable) model lives on your laptop's hard drive and does the same work using your laptop's own processor and memory. You can unplug the Wi-Fi and it keeps working.
 
-This is possible because, since 2023, companies and research groups have released {% include typography/define.html term="open-weight models" definition="Weights are the specific instructions given to steer language models pattern matching processes. Open-weight means that these instructions are not hidden and are reproducible." %} — Meta's [Llama](https://www.llama.com), Google's [Gemma](https://ai.google.dev/gemma), Alibaba's [Qwen](https://qwenlm.github.io), [Mistral](https://mistral.ai), Microsoft's [Phi](https://azure.microsoft.com/en-us/products/phi), [DeepSeek](https://www.deepseek.com), and OpenAI's [gpt-oss](https://openai.com/open-models/) — that anyone can download for free from hubs like [Hugging Face](https://huggingface.co). An [article in WIRED](https://www.wired.com/story/ai-has-so-many-problems-local-ai-might-solve-them-all/) published on the day of the workshop summarizes the history of local LLM. The [LocalLlama subreddit](https://www.reddit.com/r/LocalLLaMA/) keeps current with all the various developments in Local AI.
+This is possible because, since 2023, companies and research groups have released {% include typography/define.html term="open-weight models" definition="Weights are the specific instructions given to steer language models pattern matching processes. Open-weight means that these instructions are not hidden and are reproducible." %} — Meta's [Llama](https://www.llama.com), Google's [Gemma](https://ai.google.dev/gemma), Alibaba's [Qwen](https://qwenlm.github.io), [Mistral](https://mistral.ai), Microsoft's [Phi](https://azure.microsoft.com/en-us/products/phi), [DeepSeek](https://www.deepseek.com), and OpenAI's [gpt-oss](https://openai.com/open-models/) — that anyone can download for free from hubs like [Hugging Face](https://huggingface.co). An [article in WIRED](https://www.wired.com/story/ai-has-so-many-problems-local-ai-might-solve-them-all/) published on the day of the workshop summarizes the history of local AI. The [LocalLlama subreddit](https://www.reddit.com/r/LocalLLaMA/) keeps current with all the various developments in local AI.
 
-At the same time, a generation of friendly desktop apps, such as [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com), has made running those models as easy as installing a word processor. You no longer need to open a terminal or write a line of code. Open-weight models are a step toward reproducibility, but without [open-source AI](https://opensource.org/ai/open-source-ai-definition) the reproducibility of LLM output is still limited.
+At the same time, a generation of friendly desktop apps, such as [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com), has made running those models as easy as installing a word processor. You no longer need to open a terminal or write a line of code. Open-weight models are a step toward reproducibility, but without [open-source AI](https://opensource.org/ai/open-source-ai-definition) the reproducibility of large language model (LLM) output is still limited.
 
 Other locally-run generative AI applications, such as [WhisperX](https://whisperx.app/), are technically not LLMs. However, this session will end with a use case of WhisperX because it is a transformer with {% include typography/define.html term="an encoding and decoding process" definition="The decoder is basically a small language model that predicts the next word, guided by the audio rather than by a prompt. That's why Whisper can hallucinate fluent text over silence or noise, the same way an LLM fills gaps with plausible guesses. So it's fair to call it a close cousin of an LLM, specialized for one task." %} that operates very similarly to a local LLM. 
 
 ### About the Use Cases
 
-This workshop will highlight three use cases for Local LLMs
+This workshop will highlight three use cases for local AI
 - **LM Studio as a chatbot.** Avoid data center costs by using a local LLM for basic chatbot functions.
-- **Zotero Chat for working with your own reading notes.** Focus a local LLM model on the PDFs and annotations from your Zotero library.
+- **Zotero Chat for working with your own reading notes.** Focus a local LLM on the PDFs and annotations from your Zotero library.
 - **WhisperX for audio transcription.** Use WhisperX for transcribing confidential or IRB-protected audio.
 
 
 
 ### Hardware Recommendations
 
-There are a lot of models available for download. Some small local LLMs can run on any computer and even on phones. However, a model must fit in your computer's memory (RAM, or video memory on a dedicated graphics card), based on the model's {% include typography/define.html term="context window" definition="The context window is the maximum amount of text it can hold in mind at once (prompt plus document plus answer). Modern open models support 32,000–256,000 tokens on paper, but apps often default to a small window such as 4,000 tokens to save memory, and larger windows need more RAM and run more slowly." %}. An 8 GB laptop can run small models slowly; 16 GB runs the useful mid-sized ones; 32 GB and up runs the models that start to feel like a cloud chatbot. A five-year-old Intel laptop will be painfully slow. Running a model also drains a laptop battery quickly and makes the fan spin.
+There are a lot of models available for download. Some small local AI models can run on any computer and even on phones. However, a model must fit in your computer's memory (RAM, or video memory on a dedicated graphics card), based on the model's {% include typography/define.html term="context window" definition="The context window is the maximum amount of text it can hold in mind at once (prompt plus document plus answer). Modern open models support 32,000–256,000 tokens on paper, but apps often default to a small window such as 4,000 tokens to save memory, and larger windows need more RAM and run more slowly." %}. An 8 GB laptop can run small models slowly; 16 GB runs the useful mid-sized ones; 32 GB and up runs the models that start to feel like a cloud chatbot. A five-year-old Intel laptop will be painfully slow. Running a model also drains a laptop battery quickly and makes the fan spin.
 
 
 ## 1. LM Studio as Chatbot
@@ -74,9 +75,9 @@ There are a lot of models available for download. Some small local LLMs can run 
 **LM Studio is an app that manages models that you download.**
 </div>
 
-[LM Studio](https://lmstudio.ai/) offers the most beginner-friendly place to start with local LLMs. The LM Studio app is not open source, but the models it runs are open. The landing page for LM Studio pushes their agentic product, named Bionic, but you can skip that and download LM Studio without Bionic by scrolling further on the [download page](https://lmstudio.ai/download). 
+[LM Studio](https://lmstudio.ai/) offers the most beginner-friendly place to start with local AI. The LM Studio app is not open source, but the models it runs are open. The landing page for LM Studio pushes their agentic product, named Bionic, but you can skip that and download LM Studio without Bionic by scrolling further on the [download page](https://lmstudio.ai/download). 
 
-Most instructions for local LLM involve terminal commands, Python environments and file formats you've never heard of. LM Studio skips all of that. It's a desktop app for downloading and running large language models on your own computer, and it works with models like gpt-oss, Llama, Qwen, Mistral, and DeepSeek R1 without sending data to a cloud service. You don't have to go looking for model files, because you can find and download models inside the app, using Hugging Face as the source. 
+Most instructions for local AI involve terminal commands, Python environments and file formats you've never heard of. LM Studio skips all of that. It's a desktop app for downloading and running large language models on your own computer, and it works with models like gpt-oss, Llama, Qwen, Mistral, and DeepSeek R1 without sending data to a cloud service. You don't have to go looking for model files, because you can find and download models inside the app, using Hugging Face as the source. 
 
 Once a model is loaded, you talk to it in a familiar chat window. You can also attach files to your messages and ask questions about them, which matters when the files are unpublished drafts, interview transcripts or anything else you'd rather not upload to a company's server. 
 
@@ -84,7 +85,7 @@ Once a model is loaded, you talk to it in a familiar chat window. You can also a
   image-width="100%"
   caption="A screenshot of LM Studio transcribing a photo of handwritten notes."
   alt-text="A screenshot of LM Studio transcribing a photo of handwritten notes from sometimes challenging handwriting."
-  image-path="/sessions/local-llms/images/lm-studio-transcribe-seminar-notes.png"
+  image-path="/sessions/local-ai/images/lm-studio-transcribe-seminar-notes.png"
 %}
 
 After you've downloaded a model, LM Studio can work without an internet connection. LM Studio was always free for personal use, and starting in July 2025 it became free to use both at home and at work, so you can try it on work projects without a licensing conversation. It runs on most machines you're likely to own: Apple Silicon Macs, x64 or ARM64 Windows PCs, and x64 Linux PCs. 
@@ -116,7 +117,7 @@ However, there are some limits. Zotero Chat can't answer questions that need the
   image-width="100%"
   caption="A screenshot of Zotero Chat running, showing the limitations of local LLM thinking."
   alt-text="A browser window with a prompt and reply from Zotero Chat that requires a rephrase of the prompt."
-  image-path="/sessions/local-llms/images/zotero-chat-1.png"
+  image-path="/sessions/local-ai/images/zotero-chat-1.png"
 %}
 
 To install Zotero Chat, follow the instructions on its [README document](https://github.com/tdbowman/zotero-chat/blob/main/README.md).
@@ -125,7 +126,7 @@ To install Zotero Chat, follow the instructions on its [README document](https:/
 Zotero Chat helps you remember connections, and make new ones, among the sources and notes in your Zotero library.
 </div>
 
-## 3. WhisperX for Audio Transciption
+## 3. WhisperX for Audio Transcription
 {: .step #step-1}
 
 To demonstrate the use of WhisperX, the workshop referred to the audio files in the [Lao Special Guerrilla Unit and Royal Lao Army Veteran Interviews Collection](https://www.loc.gov/collections/lao-special-guerrilla-unit-and-royal-lao-army-veteran-interviews) at the Library of Congress.
@@ -445,10 +446,10 @@ WhisperX offers you the chance to transcribe audio without any upload to the clo
 <div class="takeaways" markdown="1">
 Remember these key points about local AI:
 
-- **Local AI is the only way to ensure data sovereignty.** Even when you use an institutional account, subject to data privacy agreements, you nevertheless make a copy of your data when you upload it to a cloud AI service that uses a data center. You know that you have full data sovereignty when you can run the local LLM when disconnected from the internet.
-- **Local AI makes far more mistakes than frontier models.** You have more control over your data using local LLM, but the quality of responses suffers from the lower scale. Hallucinations are far more likely with local LLM so use local models only in specifically directed ways.
-- **Local AI avoids data center costs.** Local LLM offers you the chance to familiarize yourself with customs of generative AI use without contributing to the most disruptive parts of the generative AI economy.
-- **Frontier models can help you learn local AI.** At the same time, the most effective way to get started with local LLM is to have frontier models, such as Claude, ChatGPT, or Gemini, help you with the initial setup and debugging.
-- **Keep checking the news about local AI.** By 2028, there will likely be much more powerful ways to use local LLM.
+- **Local AI is the only way to ensure data sovereignty.** Even when you use an institutional account, subject to data privacy agreements, you nevertheless make a copy of your data when you upload it to a cloud AI service that uses a data center. You know that you have full data sovereignty when you can run the local model when disconnected from the internet.
+- **Local AI avoids data center costs.** Local AI offers you the chance to familiarize yourself with customs of generative AI use without contributing to the most disruptive parts of the generative AI economy.
+- **Local AI makes far more mistakes than frontier models.** You have more control over your data using local AI, but the quality of responses suffers from the lower scale. Hallucinations are far more likely with local AI so use local models only in specifically directed ways.
+- **Frontier models can help you learn local AI.** At the same time, the most effective way to get started with local AI is to have frontier models, such as Claude, ChatGPT, or Gemini, help you with the initial setup and debugging.
+- **Keep checking the news about local AI.** By 2028, there will likely be much more powerful ways to use local AI.
 
 </div>
