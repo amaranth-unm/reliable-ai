@@ -3,10 +3,10 @@ title: Local LLMs
 presenter: Jonathan Seyfried
 layout: base
 position: 7
-date: 2026-11-28
+date: 2026-12-02
 time: "12:00–12:50"
 location: History Commons (MVH 1104)
-kicker: Session 7 · November 28, 2026
+kicker: Session 7 · December 2, 2026
 # Draft summary and points; confirm with the presenter. Before the session is
 # announced, also add flyer, note (what to bring) and header-subtitle (the
 # session's thesis). See SESSION-STYLE.md.
@@ -33,7 +33,7 @@ workshop_mode: true
 
 {% include nav/scrollspy-toc.html %}
 
-Work down this page during the session or return to it later: the prompts, examples and links stay together so you can repeat the exercise.
+Work down this page during the session or return to it later.
 {: .lead}
 
 <div class="rule" markdown="1">
@@ -51,7 +51,7 @@ This is possible because, since 2023, companies and research groups have release
 
 At the same time, a generation of friendly desktop apps, such as [LM Studio](https://lmstudio.ai) and [Ollama](https://ollama.com), has made running those models as easy as installing a word processor. You no longer need to open a terminal or write a line of code. Open-weight models are a step toward reproducibility, but without [open-source AI](https://opensource.org/ai/open-source-ai-definition) the reproducibility of LLM output is still limited.
 
-Other locally-run generative AI applications, such as [WhisperX](https://whisperx.app/), are technically not LLMs. However, this session will begin with a use case of WhisperX because it is a transformer with {% include typography/define.html term="an encoding and decoding process" definition="The decoder is basically a small language model that predicts the next word, guided by the audio rather than by a prompt. That's why Whisper can hallucinate fluent text over silence or noise, the same way an LLM fills gaps with plausible guesses. So it's fair to call it a close cousin of an LLM, specialized for one task." %} that operates very similarly to a local LLM. 
+Other locally-run generative AI applications, such as [WhisperX](https://whisperx.app/), are technically not LLMs. However, this session will end with a use case of WhisperX because it is a transformer with {% include typography/define.html term="an encoding and decoding process" definition="The decoder is basically a small language model that predicts the next word, guided by the audio rather than by a prompt. That's why Whisper can hallucinate fluent text over silence or noise, the same way an LLM fills gaps with plausible guesses. So it's fair to call it a close cousin of an LLM, specialized for one task." %} that operates very similarly to a local LLM. 
 
 ### About the Use Cases
 
