@@ -1,0 +1,16 @@
+# Definitions for the hover pop-ups, written once here and shown wherever a
+# page uses {% include typography/define.html id="..." %} — so a term defined
+# in two sessions can never drift apart. A one-off term doesn't need an entry:
+# pass definition= to the include instead.
+#
+#   id:         what pages pass as id= (lowercase, hyphenated)
+#   term:       the headword, as it should appear at the top of the pop-up
+#   definition: a sentence or two; inline markdown works, links don't belong
+
+- id: hallucination
+  term: Hallucination
+  definition: "A fluent, confident statement from an AI model that its sources don't support: an invented citation, quotation, date or name."
+
+- id: context-window
+  term: Context window
+  definition: "The amount of text a model can take into account at once: your prompt, any attached files and the conversation so far. Anything outside it is no longer seen."

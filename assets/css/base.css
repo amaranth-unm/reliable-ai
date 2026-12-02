@@ -515,3 +515,211 @@ ACCESSIBILITY UTILITIES
     scroll-behavior: auto !important;
   }
 }
+
+/*****************************************************
+DEFINE
+
+Hover definitions: a term in running text with a dotted vermilion underline
+that opens a small pop-up with its definition. The term is a button reset to
+read as a word; the pop-up is a slip of the page laid over the text, ruled in
+red at the top like the other boxes that ask to be noticed.
+
+Shows on hover (pointer devices only, so a tap doesn't leave it stuck open),
+on keyboard focus, and when define.js marks it .is-open after a tap. The
+pop-up stays open while the pointer moves onto it (WCAG 1.4.13), across a
+transparent bridge over the gap. .is-dismissed (set by Escape or a second
+tap) hides it until the pointer or focus leaves.
+
+Loads:    every page, after prompt.css and before the theme
+Used by:  _includes/typography/define.html
+Needs:    base.css tokens; assets/js/define.js for taps, Escape and keeping
+          the pop-up inside the window (hover and focus work without it)
+*****************************************************/
+
+@media screen {
+
+.define {
+  position: relative;
+  display: inline;
+}
+
+/* --- The term ---------------------------------------------------------- */
+
+.define-term {
+  /* Undo the button so it reads as part of the sentence. */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: help;
+
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.define-term:hover,
+.define.is-open > .define-term {
+  text-decoration-style: solid;
+}
+
+.define-term:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* --- The pop-up -------------------------------------------------------- */
+
+.define-pop {
+  /* define.js sets the shift when the pop-up would cross a window edge. */
+  --define-shift: 0px;
+  --define-gap: 0.65rem;
+
+  position: absolute;
+  z-index: 50;                       /* under the sticky nav (99) */
+  bottom: calc(100% + var(--define-gap));
+  left: 50%;
+  transform: translateX(calc(-50% + var(--define-shift)));
+  display: block;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0.65rem 0.9rem 0.75rem;
+
+  background: var(--bg-page);
+  color: var(--text-body);
+  border: 1px solid var(--border-medium);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--text-body) 16%, transparent);
+
+  /* Reset anything inherited from where the term sits (a lede, a list in
+     workshop mode, a quote) so every definition reads the same. */
+  font-family: var(--font-body);
+  font-size: var(--type-small, 0.95rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  text-indent: 0;
+  text-transform: none;
+  white-space: normal;
+  hyphens: manual;
+
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease, visibility 0s linear 0.12s;
+}
+
+/* Transparent bridge over the gap, so moving the pointer from the term to the
+   pop-up doesn't close it on the way. */
+.define-pop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: calc(var(--define-gap) + 4px);
+}
+
+/* The pointer: a turned square showing two sides, kept over the term when the
+   pop-up is shifted, and never past the pop-up's rounded corners. */
+.define-pop::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: clamp(0.9rem, calc(50% - var(--define-shift)), calc(100% - 0.9rem));
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--bg-page);
+  border-right: 1px solid var(--border-medium);
+  border-bottom: 1px solid var(--border-medium);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Flipped below the term when there's no room above (set by define.js). */
+.define-pop.is-below {
+  top: calc(100% + var(--define-gap));
+  bottom: auto;
+}
+
+.define-pop.is-below::before {
+  top: auto;
+  bottom: 100%;
+}
+
+.define-pop.is-below::after {
+  top: -2px;
+  background: var(--accent-primary);
+  border: 0;
+}
+
+.define-head {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-kicker, var(--accent-primary));
+}
+
+.define-pop code {
+  font-size: 0.9em;
+}
+
+/* --- Showing and hiding ------------------------------------------------ */
+
+@media (hover: hover) {
+  .define:hover > .define-pop {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+.define:focus-within > .define-pop,
+.define.is-open > .define-pop {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* Last, so it wins over hover and focus at the same specificity. */
+.define.is-dismissed > .define-pop {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .define-pop {
+    transition: none;
+  }
+}
+
+} /* end @media screen */
+
+/* On paper the term prints as plain text and the pop-up is left out. */
+@media print {
+  .define-term {
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+  }
+
+  .define-pop {
+    display: none;
+  }
+}
+
