@@ -1,5 +1,5 @@
 ---
-title: Local LLMs
+title: Local AI
 presenter: Jonathan Seyfried
 layout: base
 position: 7
@@ -24,7 +24,7 @@ header-tier: section
 header-filter: etching
 header-position: center center
 header-opacity: 0.18
-header-title: Local LLMs
+header-title: Local AI
 header-caption: "Albrecht Dürer, <i>Saint Jerome in His Study</i>, engraving, 1514. Cleveland Museum of Art, CC0, via Wikimedia Commons."
 tags: [local models, privacy]
 workshop_mode: true
@@ -43,9 +43,9 @@ Work down this page during the session or return to it later.
 ## Introduction
 {: .step #introduction}
 
-### Defining Local LLM
+### Defining Local AI
 
-A local LLM is a generative AI model that runs entirely on your own computer, with no account, no subscription, and no data leaving your machine. When you type a question into [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), or [Gemini](https://gemini.google.com), your text travels to a company's data center, a very large model answers, and the reply travels back. With a local LLM, a smaller (but still capable) model lives on your laptop's hard drive and does the same work using your laptop's own processor and memory. You can unplug the Wi-Fi and it keeps working.
+A local AI is a generative AI model that runs entirely on your own computer, with no account, no subscription, and no data leaving your machine. When you type a question into [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), or [Gemini](https://gemini.google.com), your text travels to a company's data center, a very large model answers, and the reply travels back. With a local LLM, a smaller (but still capable) model lives on your laptop's hard drive and does the same work using your laptop's own processor and memory. You can unplug the Wi-Fi and it keeps working.
 
 This is possible because, since 2023, companies and research groups have released {% include typography/define.html term="open-weight models" definition="Weights are the specific instructions given to steer language models pattern matching processes. Open-weight means that these instructions are not hidden and are reproducible." %} — Meta's [Llama](https://www.llama.com), Google's [Gemma](https://ai.google.dev/gemma), Alibaba's [Qwen](https://qwenlm.github.io), [Mistral](https://mistral.ai), Microsoft's [Phi](https://azure.microsoft.com/en-us/products/phi), [DeepSeek](https://www.deepseek.com), and OpenAI's [gpt-oss](https://openai.com/open-models/) — that anyone can download for free from hubs like [Hugging Face](https://huggingface.co). An [article in WIRED](https://www.wired.com/story/ai-has-so-many-problems-local-ai-might-solve-them-all/) published on the day of the workshop summarizes the history of local LLM. The [LocalLlama subreddit](https://www.reddit.com/r/LocalLLaMA/) keeps current with all the various developments in Local AI.
 
@@ -443,11 +443,12 @@ WhisperX offers you the chance to transcribe audio without any upload to the clo
 {: .step #takeaways}
 
 <div class="takeaways" markdown="1">
-Remember these key points about local LLM:
+Remember these key points about local AI:
 
-- **Keep checking the news about local LLM.** By 2028, there will likely be much more powerful ways to use local LLM.
-- **Local LLM avoids data center costs.** Local LLM offers you the chance to familiarize yourself with customs of generative AI use without contributing to the most disruptive parts of the generative AI economy.
-- **Local LLM is the only way to ensure data sovereignty.** Even when you use an institutional account, subject to data privacy agreements, you nevertheless make a copy of your data when you upload it to a cloud AI service that uses a data center. You know that you have full data sovereignty when you can run the local LLM when disconnected from the internet.
-- **Frontier models can help you learn local LLM.** At the same time, the most effective way to get started with local LLM is to have frontier models, such as Claude, ChatGPT, or Gemini, help you with the initial setup and debugging.
-- **Local LLM makes far more mistakes than frontier models.** You have more control over your data using local LLM, but the quality of responses suffers from the lower scale. Hallucinations are far more likely with local LLM so use local models only in specifically directed ways.
+- **Local AI is the only way to ensure data sovereignty.** Even when you use an institutional account, subject to data privacy agreements, you nevertheless make a copy of your data when you upload it to a cloud AI service that uses a data center. You know that you have full data sovereignty when you can run the local LLM when disconnected from the internet.
+- **Local AI makes far more mistakes than frontier models.** You have more control over your data using local LLM, but the quality of responses suffers from the lower scale. Hallucinations are far more likely with local LLM so use local models only in specifically directed ways.
+- **Local AI avoids data center costs.** Local LLM offers you the chance to familiarize yourself with customs of generative AI use without contributing to the most disruptive parts of the generative AI economy.
+- **Frontier models can help you learn local AI.** At the same time, the most effective way to get started with local LLM is to have frontier models, such as Claude, ChatGPT, or Gemini, help you with the initial setup and debugging.
+- **Keep checking the news about local AI.** By 2028, there will likely be much more powerful ways to use local LLM.
+
 </div>
