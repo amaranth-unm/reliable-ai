@@ -2,6 +2,7 @@
 title: Understanding Agentic AI
 presenter: Fred Gibbs
 layout: base
+seo-title: "How to Build a Literature Review with an AI Agent | AI Workbench"
 position: 4
 date: 2026-11-05
 time: "9:30–10:30"

@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
-  {% include html/html-head.html %}
+    {% assign artwork = page %}
+    {% if page.layout == 'workshop' %}
+      {% assign session_url = page.url | replace_first: '/workshops/', '/sessions/' %}
+      {% assign artwork = site.pages | where: 'url', session_url | first %}
+    {% endif %}
+    {% include html/html-head.html %}
 
   <body>
 
@@ -13,22 +18,22 @@
       {% include nav/nav-top.html %}
     {% endunless %}
 
-    {% if page.header-image %}
+    {% if artwork.header-image %}
 
       {% include layout/page-header.html
-        image-path  = page.header-image
+        image-path  = artwork.header-image
         title       = page.header-title
         subtitle    = page.header-subtitle
         eyebrow     = page.header-eyebrow
         divider     = page.header-divider
-        tier        = page.header-tier
-        filter      = page.header-filter
-        bg-position = page.header-position
-        bg-opacity  = page.header-opacity
-        zoom        = page.header-zoom
-        flip        = page.header-flip
-        height      = page.header-height
-        caption     = page.header-caption
+        tier        = artwork.header-tier
+        filter      = artwork.header-filter
+        bg-position = artwork.header-position
+        bg-opacity  = artwork.header-opacity
+        zoom        = artwork.header-zoom
+        flip        = artwork.header-flip
+        height      = artwork.header-height
+        caption     = artwork.header-caption
       %}
 
     {% endif %}
@@ -49,8 +54,13 @@
       {% if page.layout == 'base' and page.path contains 'sessions/' and page.name == 'index.md' and page.date and page_day > site_today and preview_future == false %}
         {% include session-coming-soon.html %}
       {% else %}
+        {% if page.presenter and page.path contains 'sessions/' %}
+          {% assign overview_url = page.url | replace_first: '/sessions/', '/workshops/' %}
+          {% assign overview = site.pages | where: 'url', overview_url | first %}
+          {% if overview and overview.published != false %}<p><a href="{{ overview_url | relative_url }}">← Workshop overview</a></p>{% endif %}
+        {% endif %}
         {% if page.presenter %}<p class="session-byline">Presented by {{ page.presenter | join: " and " }}</p>{% endif %}
-        {{ content }}
+        {% include typography/responsive-tables.html content=content %}
       {% endif %}
     </div> <!-- /container -->
     </main>

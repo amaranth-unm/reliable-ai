@@ -2,6 +2,7 @@
 title: Audit Trails for AI Agents
 presenter: Fred Gibbs
 layout: base
+seo-title: "How to Keep an Audit Trail for AI-Assisted Research | AI Workbench"
 position: 3
 date: 2026-10-21
 time: "12:00–12:50"

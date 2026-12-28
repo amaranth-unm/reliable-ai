@@ -2,6 +2,7 @@
 title: Local AI
 presenter: Jonathan Seyfried
 layout: base
+seo-title: "How to Run AI Locally with LM Studio, Zotero and WhisperX | AI Workbench"
 position: 7
 date: 2026-12-02
 time: "12:00–12:50"

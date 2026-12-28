@@ -589,7 +589,7 @@ Needs:    base.css tokens; assets/js/define.js for taps, Escape and keeping
   bottom: calc(100% + var(--define-gap));
   left: 50%;
   transform: translateX(calc(-50% + var(--define-shift)));
-  display: block;
+  display: none;
   width: max-content;
   max-width: min(22rem, calc(100vw - 2rem));
   padding: 0.65rem 0.9rem 0.75rem;
@@ -681,6 +681,7 @@ Needs:    base.css tokens; assets/js/define.js for taps, Escape and keeping
 
 @media (hover: hover) {
   .define:hover > .define-pop {
+    display: block;
     visibility: visible;
     opacity: 1;
     transition-delay: 0s;
@@ -689,6 +690,7 @@ Needs:    base.css tokens; assets/js/define.js for taps, Escape and keeping
 
 .define:focus-within > .define-pop,
 .define.is-open > .define-pop {
+  display: block;
   visibility: visible;
   opacity: 1;
   transition-delay: 0s;
@@ -696,6 +698,7 @@ Needs:    base.css tokens; assets/js/define.js for taps, Escape and keeping
 
 /* Last, so it wins over hover and focus at the same specificity. */
 .define.is-dismissed > .define-pop {
+  display: none;
   visibility: hidden;
   opacity: 0;
 }

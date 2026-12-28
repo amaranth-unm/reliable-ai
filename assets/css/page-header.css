@@ -489,9 +489,11 @@ color just for headers.
     height: auto;
   }
 
-  .page-header--section .page-header-content {
+  .page-header--section .page-header-content,
+  .page-header--section:has(p) .page-header-content {
     padding: 1.5rem 1.5rem;
     margin-left: 1rem;
+    max-width: none;
   }
 
   .page-header--banner .page-header-content {

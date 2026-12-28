@@ -1,0 +1,21 @@
+{% comment %}Only confirmed, upcoming in-person events with an explicit local time and address.{% endcomment %}
+{% assign event = tutorial.event %}
+{% if event.start and event.end and event.address and tutorial.location %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ tutorial.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "startDate": {{ event.start | jsonify }},
+  "endDate": {{ event.end | jsonify }},
+  "location": {
+    "@type": "Place",
+    "name": {{ tutorial.location | jsonify }},
+    "address": {{ event.address | jsonify }}
+  },
+  "organizer": {"@type": "Organization", "name": "Amaranth", "url": "https://amaranth.unm.edu/"}
+}
+</script>
+{% endif %}

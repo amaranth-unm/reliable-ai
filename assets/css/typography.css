@@ -354,6 +354,39 @@ td {
   border-bottom: 1px solid var(--bg-card);
 }
 
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: var(--spacing-lg);
+}
+
+.table-scroll > table {
+  margin-bottom: 0;
+}
+
+.table-scroll-hint {
+  display: none;
+}
+
+/* Keep filenames and column labels readable; scroll the table, not the page. */
+@media (max-width: 768px) {
+  .table-scroll-hint {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .table-scroll > table {
+    min-width: 36rem;
+  }
+
+  .table-scroll th,
+  .table-scroll td {
+    overflow-wrap: break-word;
+  }
+}
+
 tr:last-child td {
   border-bottom: none;
 }
@@ -681,6 +714,8 @@ ALERTS
 /*
 /*****************************************************************************/
 
+/* Leave room for the sticky navigation when following a section link. */
+h2[id],
 .practice-anchor {
   scroll-margin-top: 5rem;
 }

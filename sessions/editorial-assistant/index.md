@@ -2,6 +2,7 @@
 title: AI as Editorial Assistant
 presenter: Fred Gibbs
 layout: base
+seo-title: "How to Get Useful AI Feedback on Your Writing | AI Workbench"
 position: 1
 date: 2026-09-23
 kicker: Session 1 · September 23, 2026

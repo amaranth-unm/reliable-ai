@@ -1,0 +1,21 @@
+{%- assign path = page.target | default: page.url -%}
+{%- assign destination = site.url | append: site.workbench_path | append: path -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moved to AI Workbench at UNM</title>
+  <link rel="canonical" href="{{ destination | escape }}">
+  <meta name="robots" content="noindex">
+  <script>
+    // Preserve workshop steps, Reveal slide numbers and query parameters.
+    const destination = document.querySelector('link[rel="canonical"]').href;
+    location.replace(destination + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url={{ destination | escape }}">
+</head>
+<body>
+  <p>This page has moved to <a href="{{ destination | escape }}">AI Workbench at UNM</a>.</p>
+</body>
+</html>

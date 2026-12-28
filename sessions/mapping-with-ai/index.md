@@ -2,6 +2,7 @@
 title: Mapping with AI
 presenter: Fred Gibbs
 layout: base
+seo-title: "How to Map Photographs and Census Data with AI | AI Workbench"
 position: 5
 date: 2026-11-11
 time: "12:00–12:50"

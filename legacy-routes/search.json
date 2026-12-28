@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /assets/search-index.json
+---
+[{"title":"AI Workbench","url":"{{ site.workbench_path }}/","summary":"Search workshops, tutorials and experiments on AI Workbench."}]

@@ -1,11 +1,12 @@
 <head>
+  {% assign artwork = artwork | default: page %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 
-  <title>{% if page.title %}{{ page.title | escape }} // {{ site.title | escape }}{% else %}{{ site.title | escape }} // {{ site.tagline | escape }}{% endif %}</title>
+  <title>{% if page.seo-title %}{{ page.seo-title | escape }}{% elsif page.title %}{{ page.title | escape }} // {{ site.title | escape }}{% else %}{{ site.title | escape }} // {{ site.tagline | escape }}{% endif %}</title>
 
-  <meta name="description" content="{{ page.summary | default: 'Xanthan is a free, open-source website template for digital scholarship, portfolios, and scrollytelling narratives.' | escape }}">
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
   <meta name="author" content="">
   {% if page.published == false %}
   <meta name="robots" content="noindex, nofollow">
@@ -18,14 +19,14 @@
     engines and social cards at a 404. GitHub Pages fills both in
     automatically, so a site owner does not have to set either.
   {%- endcomment -%}
-  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <!-- Open Graph for social sharing -->
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-  <meta property="og:description" content="{{ page.summary | default: 'Xanthan is a free, open-source website template for digital scholarship, portfolios, and scrollytelling narratives.' | escape }}">
-  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
-  {% if page.thumbnail or page.header-image %}
-  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ page.dir }}{{ page.thumbnail | default: page.header-image }}">
+  <meta property="og:title" content="{{ page.seo-title | default: page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.summary | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.thumbnail or artwork.header-image %}
+  <meta property="og:image" content="{{ page.thumbnail | default: artwork.header-image | absolute_url }}">
   {% endif %}
 
   <!-- Font Awesome for icons -->
@@ -63,7 +64,6 @@
   <link href="{{site.baseurl}}/assets/css/nav-profile.css" rel="stylesheet">
   <link href="{{site.baseurl}}/assets/css/workshop.css" rel="stylesheet">
   <link href="{{site.baseurl}}/assets/css/prompt.css" rel="stylesheet">
-  <link href="{{site.baseurl}}/assets/css/define.css" rel="stylesheet">
 
   <!--
     Theme CSS loads after the base files above.
@@ -96,7 +96,7 @@
   {% endif %}
 
   <!-- Page header CSS: loaded when page has a header image -->
-  {% if page.header-image %}
+  {% if artwork.header-image %}
   <link href="{{site.baseurl}}/assets/css/page-header.css" rel="stylesheet">
   {% endif %}
 

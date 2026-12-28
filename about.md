@@ -7,11 +7,13 @@ header-filter: etching
 header-position: center center
 header-title: About
 header-subtitle: "Let's learn together! We want to experiment with how AI can and cannot be useful in different kinds of research and teaching scenarios. We emphasize documented results over general pronouncements."
-summary: "What the Reliable AI brown bag series is, who it's for, and what it assumes."
+summary: "What to bring to an AI Workbench workshop at UNM and how to use the materials afterwards."
 ---
 
-**Reliable AI** is a brown bag workshop series run by [Amaranth](https://amaranth.unm.edu), a digital humanities and public scholarship studio at the University of New Mexico. Sessions are 50 minutes long and hands-on, and they're open to anyone at UNM: undergraduates, graduate students, staff, and faculty.
+[AI Workbench](https://amaranth.unm.edu/ai-workbench/) workshops are part of a lunchtime series run by [Amaranth](https://amaranth.unm.edu), a digital humanities and public scholarship studio at the University of New Mexico. Most sessions are 50 minutes long and hands-on, and they're open to anyone at UNM: undergraduates, graduate students, staff, and faculty.
 {: .lead}
+
+[Browse AI workshops at UNM →]({{ '/workshops/' | relative_url }}){: .btn-primary}
 
 ## What it's for
 
@@ -28,7 +30,7 @@ We start from a simple premise: it's hard to decide how to use AI in research, o
 
 ## Materials
 
-Everything from each session lives on this site: the [session pages]({{ site.baseurl }}/sessions), with every prompt, transcript and practice text alongside the exercise it belongs to. You're welcome to reuse any of it in your own classes or workshops. If you adapt something, we'd love to hear how it went.
+You can [work through the tutorials at your own pace]({{ '/sessions/' | relative_url }}). Each exercise includes the prompts, replies and practice materials we used. You're welcome to reuse them in your own classes or workshops. For ideas on adapting an exercise, see [how UNM instructors use AI in class](https://amaranth.unm.edu/ai/#teaching).
 
 ## Getting in touch
 

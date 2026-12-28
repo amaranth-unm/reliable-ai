@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /redirects.json
+---
+{% assign routes = site.pages | where: "layout", "legacy" | sort: "url" %}
+{
+{% for route in routes %}{% assign target = route.target | default: route.url %}
+  {{ route.url | jsonify }}: {{ site.url | append: site.workbench_path | append: target | jsonify }}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+}

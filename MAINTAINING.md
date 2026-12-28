@@ -44,6 +44,17 @@ preview artifacts. Build directly into the repo's ignored `_site/`; avoid
 parallel authoring copies in other project folders. `SESSION-STYLE.md`
 documents the convention.
 
+## Adding a workshop overview
+
+Copy an existing overview to `workshops/<session>/index.md`. Match the folder
+name in `sessions/` exactly. The layout gets the artwork, presenter, date
+and tutorial link from that session. The directory lists workshop pages
+automatically by `order`. Use `summary` for the directory, `topic` for the
+tutorial button, `preparation` for prerequisites and `related` for two other
+workshop folder names. Set `duration` if the meeting differs from 50 minutes.
+Give the overview and tutorial different `seo-title` values. Keep the
+exercises in the tutorial and use the overview to help someone choose.
+
 ## How it's put together
 
 ```
@@ -277,3 +288,21 @@ Same as the main Amaranth site: lowercase hyphenated filenames, images in
 `assets/images/`, clarity over cleverness in the writing. Keep the prompts
 copy-pasteable — people are pasting them into a chat window while someone talks
 at the front of the room.
+
+## Announcing an in-person workshop
+
+For a confirmed session with a workshop overview, add an optional `event`
+block to the tutorial front matter. Use quoted ISO timestamps with the
+correct Albuquerque UTC offset. The following illustrates the format only.
+
+```yaml
+event:
+  start: "2027-02-10T12:00:00-07:00"
+  end: "2027-02-10T12:50:00-07:00"
+  address: "Replace with the confirmed street address, city, state and ZIP"
+```
+
+Keep these times consistent with the displayed date and time. The overview
+uses the existing location field for the room. It displays the address and
+includes event metadata through the meeting day. Remove the block if the
+event is canceled.

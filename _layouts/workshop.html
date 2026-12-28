@@ -1,0 +1,34 @@
+---
+layout: base
+---
+{% assign tutorial_url = page.url | replace_first: '/workshops/', '/sessions/' %}
+{% assign tutorial = site.pages | where: 'url', tutorial_url | first %}
+<p class="session-byline"><a href="{{ '/workshops/' | relative_url }}">All workshops</a> · {{ page.duration | default: "50 minutes" }} · Presented by {{ tutorial.presenter | join: " and " }}</p>
+{{ content }}
+<h2>Try it yourself</h2>
+<p>{{ page.preparation | escape }}</p>
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign day = tutorial.date | date: "%Y-%m-%d" %}
+{% if day >= today and tutorial.event %}
+  {% include workshop-event.html %}
+{% endif %}
+{% if day >= today %}
+<p>{{ tutorial.date | date: "%B %-d, %Y" }} · {{ tutorial.time }} · {{ tutorial.location }}{% if tutorial.event.address %} · {{ tutorial.event.address | escape }}{% endif %}</p>
+{% endif %}
+{% if day > today %}
+<p><a href="{{ tutorial_url | relative_url }}">See session details →</a></p>
+{% else %}
+<p><a class="btn-primary" href="{{ tutorial_url | relative_url }}">Start the {{ page.topic }} tutorial →</a></p>
+{% endif %}
+{% if page.example_url %}
+<p>From the {{ page.example_project }} · <a href="{{ page.example_url }}">{{ page.example_title }}</a></p>
+{% endif %}
+<h2>Related workshops</h2>
+<ul>
+{% for slug in page.related %}
+  {% assign path = '/workshops/' | append: slug | append: '/' %}
+  {% assign other = site.pages | where: 'url', path | first %}
+  {% if other and other.published != false %}<li><a href="{{ other.url | relative_url }}">{{ other.title }}</a></li>{% endif %}
+{% endfor %}
+</ul>
+<p>Interested in a version of this workshop for your class or department? <a href="mailto:amaranth@unm.edu?subject={{ page.title | url_encode }}">Get in touch with Amaranth</a>.</p>

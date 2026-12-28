@@ -25,7 +25,7 @@
     return bottom > 0 ? bottom + EDGE : EDGE;
   }
 
-  /* Measure the pop-up in its default spot (it has layout while hidden), then
+  /* Measure the pop-up once hover, focus or a tap has displayed it, then
      flip it below the term or slide it sideways if it would be cut off. */
   function place(define) {
     var pop = define.querySelector('.define-pop');
@@ -99,8 +99,8 @@
     } else {
       closeOpen(define);
       reset(define);
-      place(define);
       define.classList.add('is-open');
+      place(define);
     }
   });
 
@@ -120,4 +120,8 @@
     });
     if (closed) { event.stopPropagation(); }
   }, true);
+
+  window.addEventListener('resize', function () {
+    each('.define.is-open, .define:focus-within, .define:hover', place);
+  });
 })();

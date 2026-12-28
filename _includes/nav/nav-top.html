@@ -1,6 +1,6 @@
 <nav class="top-nav">
   <div class="top-nav-inner">
-    <a class="top-nav-brand" href="{{ site.baseurl }}/">{{ site.title | default: "Your Site" }}</a>
+    <a class="top-nav-brand" href="https://amaranth.unm.edu/ai-workbench/">{{ site.title | default: "Your Site" }}</a>
     <button class="top-nav-toggler" type="button" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
       <span class="top-nav-toggler-icon"></span>
     </button>
@@ -24,7 +24,7 @@
             </li>
           {% else %}
             <li class="top-nav-item">
-              <a class="top-nav-link" href="{{site.baseurl}}{{ item.url }}">{{ item.title }}</a>
+              <a class="top-nav-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
             </li>
           {% endif %}
         {% endfor %}

@@ -1,5 +1,6 @@
 ---
-title: Reliable AI
+title: AI Workbench Brown Bag Series
+seo-title: AI Workbench Brown Bag Series at UNM | Formerly Reliable AI
 layout: base
 header-image: "/assets/images/aldine-colophon-1521.jpg"
 header-tier: hero
@@ -7,35 +8,14 @@ header-position: center center
 header-filter: botanical
 header-caption: "Festina lente: the closing leaves of the Aldine <i>Terence</i>, Venice, June 1521, showing the imprint and the anchor-and-dolphin mark. John Carter Brown Library."
 header-eyebrow: Amaranth Brown Bag Series
-header-title: Reliable AI
-header-divider: bring lunch and a laptop
-header-subtitle: Hands-on sessions that build the skills and the confidence to use generative AI well, starting from the humanities habits you already have.
-summary: "A brown bag series that builds skill and confidence with generative AI in research and teaching. No technical background needed."
+header-title: AI Workbench
+header-divider: workshops and tutorials
+header-subtitle: >-
+  <a href="sessions/">Try a tutorial</a> at your own pace or
+  <a href="mailto:amaranth@unm.edu?subject=AI%20workshop">invite us to your class</a>.
+  We’ll show you how to check AI’s answers against the sources.
+summary: "Explore self-paced AI tutorials from Amaranth at the University of New Mexico or request an AI Workbench workshop for your class or department."
 ---
-
-A lunchtime series from Amaranth for people at UNM who want to get good at using generative AI, whether you are curious, skeptical or somewhere in between. Each session takes a routine task in research or teaching, often one from the humanities, and works through it step by step, so you leave able to do it on your own.
-{: .lead}
-
-## What you build
-
-- **Skills you can use the next day.** Every session ends with prompts, files and habits you can take back to your own work.
-- **Comfort with the technology.** Files and folders, attaching a document, starting a new chat, letting an agent work in a folder: each session explains what it uses as it comes up, and assumes no technical background.
-- **Confidence that comes from checking.** You learn to hold what a tool gives you up against a source, a page or your own text, so you know when to rely on it and when not to.
-- **Humanities habits as the core skill.** Close reading, source criticism, attention to context and careful citation are what make AI output usable. The sessions treat them as the expertise you bring, and build on them.
-
-There are good reasons to be skeptical about AI. Much of what gets claimed for these tools is overstated, and the failures are the ones that matter most in our work: invented sources, confident misreadings, prose that flattens significant nuance. But unhelpful output often comes from cursory use rather than practice with a complex tool, and practice is what these sessions are for.
-
-## How the sessions work
-
-Each meeting combines demonstration and discussion around one task. You can follow along with our sample prompts and texts, or work with your own writing or sources, which makes it easier to tell whether a tool helped or only sounded fluent.
-
-Every session page stands on its own afterwards: the prompts, the replies they produced and the files they used, with an explanation of each new term. Work through it at your own pace, or come back to it when you need it.
-
-This is not about outsourcing thinking or writing. It is about using a powerful tool to help with what you're already doing.
-
-You can follow almost everything on a free account; when a session needs a paid tool, the presenter demonstrates it. We try to showcase a variety of tools and workflows, since everyone has different ways of working. 
-
-These are not AI propaganda sessions. These are not anti-AI communions. We try to be balanced about what AI tools can do now, how they have changed, and where they are headed. Read more on the [About]({{ site.baseurl }}/about) page.
 
 {% comment %}
   Upcoming/past sessions are read from the sessions/ folder's own front matter
@@ -69,6 +49,15 @@ These are not AI propaganda sessions. These are not anti-AI communions. We try t
   labelled with how many weeks away it is. Past sessions run oldest first,
   two to a row, so the semester fills in as a grid in the order it happened.
 {% endcomment %}
+{% capture remaining_dates %}{% include schedule-list.html tba_only=true %}{% endcapture %}
+{% if upcoming_sessions.size > 0 or remaining_dates contains 'schedule-item' %}
+Our lunchtime series, formerly **Reliable AI**, is now part of [AI Workbench](https://amaranth.unm.edu/ai-workbench/). We meet at UNM to try research tasks that once seemed out of reach, from mapping census records to searching a handwritten archive.
+{: .lead}
+
+[Browse workshops by topic →]({{ '/workshops/' | relative_url }}){: .btn-primary}
+
+We work through one task together, then check the results against the sources. Bring a laptop or just watch. Students, staff and faculty from every field are welcome. [What to expect at a workshop]({{ '/about.html' | relative_url }})
+
 ## Upcoming sessions
 {: .sessions-heading}
 
@@ -76,7 +65,17 @@ These are not AI propaganda sessions. These are not anti-AI communions. We try t
 {% include cards/session-program.html rows=upcoming_sessions today=today %}
 {% endif %}
 
-{% include schedule-list.html tba_only=true %}
+{{ remaining_dates }}
+{% else %}
+Map New Mexico census records or transcribe a handwritten page using the files and prompts from our UNM workshops. We don’t have any lunchtime sessions scheduled right now.
+{: .lead}
+
+[Browse tutorials →]({{ '/sessions/' | relative_url }}){: .btn-primary}
+
+Want to try this with a group? [Request a workshop for your class or department](mailto:amaranth@unm.edu?subject=AI%20workshop) or [browse workshops by topic]({{ '/workshops/' | relative_url }}).
+
+Our lunchtime series, formerly **Reliable AI**, is part of [AI Workbench](https://amaranth.unm.edu/ai-workbench/). Students, staff and faculty from every field are welcome. [What to expect at a workshop]({{ '/about.html' | relative_url }})
+{% endif %}
 
 {% if past_sessions.size > 0 %}
 ## Past sessions

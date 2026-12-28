@@ -1,31 +1,30 @@
-title: Reliable AI
-tagline: An AI brown bag series from Amaranth
-description: "A brown bag workshop series on getting useful, checkable results from generative AI: techniques, habits and workflows that support your expertise instead of replacing it. Hosted by Amaranth, UNM's digital humanities and public scholarship studio."
-
-baseurl: /reliable-ai/
-repository: jeseyfried/reliable-ai
-
-theme_css: rubric
-# Site search (the magnifying glass in the nav). Off: the nav already reaches
-# every page, and a handful of pages doesn't need a search box.
-search: false
-
-# Build unlisted previews; all discovery paths filter published: false.
-unpublished: true
-
-plugins:
-  - jekyll-sitemap
-  # Old URLs from before each session got its own folder (redirect_from).
-  - jekyll-redirect-from
-
+title: AI Workbench
+description: "The Reliable AI workshops have moved to AI Workbench at UNM."
+url: https://amaranth.unm.edu
+baseurl: /reliable-ai
+repository: amaranth-unm/reliable-ai
+workbench_path: /ai-workbench
+# Only the permalink stubs under legacy-routes/ publish HTML.
+# Keep raw Markdown downloads intact without making additional HTML pages.
+optional_front_matter:
+  enabled: false
 exclude:
-  - Dockerfile
-  - SESSION-STYLE.md
+  - index.md
+  - about.md
+  - workshops
+  - examples
+  - sessions/*.md
+  - sessions/**/*.md
+  - assets/**/*.html
+  - assets/search-index.json
+  - sitemap.xml
   - workshop-drafts
-  - docker-compose.yaml
   - scripts
   - README.md
   - MAINTAINING.md
+  - SESSION-STYLE.md
   - XANTHAN_CHANGELOG.md
   - Gemfile
   - Gemfile.lock
+  - Dockerfile
+  - docker-compose.yaml

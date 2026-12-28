@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amaranth.unm.edu/ai-workbench/sitemap.xml

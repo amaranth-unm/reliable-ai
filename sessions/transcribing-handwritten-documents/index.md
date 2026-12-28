@@ -2,6 +2,7 @@
 title: Transcribing Handwritten Documents
 presenter: Jonathan Seyfried
 layout: base
+seo-title: "How to Transcribe Handwritten Documents with AI | AI Workbench"
 position: 2
 date: 2026-10-14
 time: "12:00–12:50"
